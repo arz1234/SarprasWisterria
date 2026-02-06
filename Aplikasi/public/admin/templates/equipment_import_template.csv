@@ -1,0 +1,5 @@
+code,name,category_id,room_id,stock,current_condition,description
+PROJ-001,Proyektor Epson,1,5,3,baik,Proyektor ruang kelas
+CHAIR-101,Kursi Lipat,2,3,50,baik,Kursi aula
+TABLE-050,Meja Kayu,2,3,25,baik,Meja meeting
+LAPTOP-A10,Laptop Dell,1,7,10,baik,Laptop untuk siswa

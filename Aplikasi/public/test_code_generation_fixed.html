@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✅ Test Kode Otomatis - FIXED</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .status {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .test-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .test-box h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .emoji {
+            font-size: 24px;
+        }
+
+        select,
+        input,
+        button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+
+        select:focus,
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            display: none;
+        }
+
+        .result.success {
+            background: #d1fae5;
+            border: 2px solid #10b981;
+            color: #065f46;
+        }
+
+        .result.error {
+            background: #fee2e2;
+            border: 2px solid #ef4444;
+            color: #991b1b;
+        }
+
+        .code-display {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 5px;
+        }
+
+        .info {
+            background: #dbeafe;
+            border-left: 4px solid #3b82f6;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+
+        .info strong {
+            color: #1e40af;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎉 Kode Otomatis - FIXED!</h1>
+            <span class="status">✅ BERHASIL DIPERBAIKI</span>
+            <p style="margin-top: 15px; color: #666;">
+                Test generator kode equipment dengan format baru
+            </p>
+        </div>
+
+        <div class="test-box">
+            <h2><span class="emoji">🔧</span> Test Single Code</h2>
+            <div class="info">
+                <strong>Format:</strong> CAT-NNN<br>
+                <strong>Contoh:</strong> LAB-006, FUR-015, TIK-023
+            </div>
+
+            <label>Pilih Kategori:</label>
+            <select id="category1">
+                <option value="">Loading...</option>
+            </select>
+
+            <button onclick="testSingle()">🎯 Generate Single Code</button>
+
+            <div class="result" id="result1"></div>
+        </div>
+
+        <div class="test-box">
+            <h2><span class="emoji">📦</span> Test Batch Codes</h2>
+            <div class="info">
+                <strong>Format:</strong> CAT-NNN-MMM<br>
+                <strong>Contoh:</strong> LAB-006-001, LAB-006-002, ...<br>
+                <strong>Keuntungan:</strong> Hemat nomor urut, mudah dikelompokkan!
+            </div>
+
+            <label>Pilih Kategori:</label>
+            <select id="category2">
+                <option value="">Loading...</option>
+            </select>
+
+            <label>Jumlah Item:</label>
+            <input type="number" id="quantity" min="1" max="100" value="5" placeholder="Masukkan jumlah (1-100)">
+
+            <button onclick="testBatch()">🚀 Generate Batch Codes</button>
+
+            <div class="result" id="result2"></div>
+        </div>
+
+        <div class="test-box">
+            <h2><span class="emoji">📊</span> Test Semua Kategori</h2>
+            <button onclick="testAll()">✨ Test All Categories</button>
+            <div class="result" id="resultAll"></div>
+        </div>
+    </div>
+
+    <script>
+        // Load categories
+        async function loadCategories() {
+            try {
+                const res = await fetch('api/get_categories.php');
+                const cats = await res.json();
+
+                const select1 = document.getElementById('category1');
+                const select2 = document.getElementById('category2');
+
+                select1.innerHTML = '<option value="">-- Pilih Kategori --</option>';
+                select2.innerHTML = '<option value="">-- Pilih Kategori --</option>';
+
+                cats.forEach(cat => {
+                    const opt1 = document.createElement('option');
+                    const opt2 = document.createElement('option');
+
+                    opt1.value = opt2.value = cat.id;
+                    opt1.textContent = opt2.textContent = `${cat.name} (${cat.prefix})`;
+
+                    select1.appendChild(opt1);
+                    select2.appendChild(opt2);
+                });
+            } catch (e) {
+                alert('Error loading categories: ' + e);
+            }
+        }
+
+        async function testSingle() {
+            const catId = document.getElementById('category1').value;
+            const resultDiv = document.getElementById('result1');
+
+            if (!catId) {
+                alert('Pilih kategori dulu!');
+                return;
+            }
+
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'result';
+            resultDiv.innerHTML = '⏳ Generating...';
+
+            try {
+                const res = await fetch(`api/item_code_generator.php?action=generate&category_id=${catId}`);
+                const text = await res.text();
+                const data = JSON.parse(text);
+
+                if (data.success) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `
+                        <strong>✅ SUCCESS!</strong><br><br>
+                        <div class="code-display">Code: ${data.code}</div>
+                        Prefix: ${data.prefix}<br>
+                        Number: ${data.number}<br>
+                        Format: ✅ CAT-NNN (2-segment)
+                    `;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML = `<strong>❌ FAILED</strong><br>${data.message}`;
+                }
+            } catch (e) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `<strong>❌ ERROR</strong><br>${e.message}`;
+            }
+        }
+
+        async function testBatch() {
+            const catId = document.getElementById('category2').value;
+            const quantity = parseInt(document.getElementById('quantity').value);
+            const resultDiv = document.getElementById('result2');
+
+            if (!catId) {
+                alert('Pilih kategori dulu!');
+                return;
+            }
+
+            if (quantity < 1 || quantity > 100) {
+                alert('Jumlah harus antara 1-100!');
+                return;
+            }
+
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'result';
+            resultDiv.innerHTML = '⏳ Generating batch codes...';
+
+            try {
+                const res = await fetch(`api/item_code_generator.php?action=batch&category_id=${catId}&count=${quantity}`);
+                const text = await res.text();
+                const data = JSON.parse(text);
+
+                if (data.success) {
+                    let codesList = data.codes.slice(0, 10).map((c, i) => `${i + 1}. ${c}`).join('<br>');
+                    if (data.codes.length > 10) {
+                        codesList += `<br>... (${data.codes.length - 10} more)`;
+                    }
+
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `
+                        <strong>✅ SUCCESS!</strong><br><br>
+                        Generated ${data.codes.length} codes:<br><br>
+                        ${codesList}<br><br>
+                        Prefix: ${data.prefix}<br>
+                        Main Number: ${data.main_number}<br>
+                        Format: ✅ CAT-NNN-MMM (3-segment)
+                    `;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML = `<strong>❌ FAILED</strong><br>${data.message}`;
+                }
+            } catch (e) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `<strong>❌ ERROR</strong><br>${e.message}`;
+            }
+        }
+
+        async function testAll() {
+            const resultDiv = document.getElementById('resultAll');
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'result';
+            resultDiv.innerHTML = '⏳ Testing all categories...';
+
+            try {
+                const res = await fetch('api/get_categories.php');
+                const cats = await res.json();
+
+                let html = '<strong>Testing all categories:</strong><br><br>';
+                let successCount = 0;
+                let failCount = 0;
+
+                for (const cat of cats) {
+                    try {
+                        const genRes = await fetch(`api/item_code_generator.php?action=generate&category_id=${cat.id}`);
+                        const data = await genRes.json();
+
+                        if (data.success) {
+                            html += `✅ <strong>${cat.name}:</strong> ${data.code}<br>`;
+                            successCount++;
+                        } else {
+                            html += `❌ <strong>${cat.name}:</strong> ${data.message}<br>`;
+                            failCount++;
+                        }
+                    } catch (e) {
+                        html += `❌ <strong>${cat.name}:</strong> ${e.message}<br>`;
+                        failCount++;
+                    }
+                }
+
+                html += `<br><strong>Summary:</strong><br>`;
+                html += `✅ Success: ${successCount}<br>`;
+                html += `❌ Failed: ${failCount}<br>`;
+                html += `📊 Total: ${successCount + failCount}`;
+
+                resultDiv.className = failCount === 0 ? 'result success' : 'result error';
+                resultDiv.innerHTML = html;
+
+            } catch (e) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `<strong>❌ ERROR</strong><br>${e.message}`;
+            }
+        }
+
+        // Load on start
+        loadCategories();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,153 @@
+/* ========================================
+   Sidebar Orange Override - Real Estate Style
+   With Dark/Light Mode Support
+   ======================================== */
+
+:root {
+    --orange-primary: #FF5A3C;
+    --orange-hover: #E54A2C;
+}
+
+/* ========================================
+   LIGHT MODE (Default)
+   ======================================== */
+.sidebar {
+    background: #ffffff;
+    border-right: 1px solid #e5e7eb;
+}
+
+.sidebar a,
+.sidebar .nav-link,
+.sidebar .menu-item,
+.sidebar .sidebar-link,
+.sidebar li a {
+    color: #4b5563;
+    border-left: 3px solid transparent;
+}
+
+.sidebar a:hover,
+.sidebar .nav-link:hover,
+.sidebar .menu-item:hover {
+    background: rgba(255, 90, 60, 0.05);
+    border-left: 3px solid var(--orange-primary);
+    color: var(--orange-primary);
+}
+
+.sidebar .active,
+.sidebar a.active,
+.sidebar .nav-link.active {
+    background: rgba(255, 90, 60, 0.1);
+    border-left: 3px solid var(--orange-primary);
+    color: var(--orange-primary);
+}
+
+/* ========================================
+   DARK MODE
+   ======================================== */
+[data-theme="dark"] .sidebar {
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(20px);
+    border-right: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+[data-theme="dark"] .sidebar a,
+[data-theme="dark"] .sidebar .nav-link,
+[data-theme="dark"] .sidebar .menu-item,
+[data-theme="dark"] .sidebar .sidebar-link,
+[data-theme="dark"] .sidebar li a {
+    color: #f1f5f9;
+}
+
+[data-theme="dark"] .sidebar a:hover,
+[data-theme="dark"] .sidebar .nav-link:hover,
+[data-theme="dark"] .sidebar .menu-item:hover {
+    background: rgba(255, 90, 60, 0.15);
+    border-left: 3px solid var(--orange-primary);
+    color: #ffffff;
+}
+
+[data-theme="dark"] .sidebar .active,
+[data-theme="dark"] .sidebar a.active,
+[data-theme="dark"] .sidebar .nav-link.active {
+    background: rgba(255, 90, 60, 0.2);
+    border-left: 3px solid var(--orange-primary);
+    color: #ffffff;
+}
+
+/* ========================================
+   THEME TOGGLE BUTTON IN SIDEBAR
+   ======================================== */
+.theme-toggle-menu {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid #e5e7eb;
+}
+
+[data-theme="dark"] .theme-toggle-menu {
+    border-top: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.theme-toggle-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-radius: 0.5rem;
+    color: #4b5563;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-left: 3px solid transparent;
+}
+
+.theme-toggle-btn:hover {
+    background: rgba(255, 90, 60, 0.05);
+    border-left: 3px solid var(--orange-primary);
+    color: var(--orange-primary);
+}
+
+[data-theme="dark"] .theme-toggle-btn {
+    color: #f1f5f9;
+}
+
+[data-theme="dark"] .theme-toggle-btn:hover {
+    background: rgba(255, 90, 60, 0.15);
+    color: #ffffff;
+}
+
+.theme-icon {
+    font-size: 1.25rem;
+    transition: transform 0.3s ease;
+}
+
+.theme-toggle-btn:hover .theme-icon {
+    transform: rotate(20deg) scale(1.1);
+}
+
+/* ========================================
+   BADGE & PROFILE OVERRIDES
+   ======================================== */
+.badge-primary {
+    background: var(--orange-primary);
+    color: white;
+}
+
+.navbar-brand {
+    background: linear-gradient(135deg, var(--orange-primary), var(--orange-hover));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+img[alt="Profile"] {
+    border: 2px solid var(--orange-primary);
+    box-shadow: 0 2px 8px rgba(255, 90, 60, 0.3);
+}
+
+div[style*="linear-gradient(135deg, var(--primary-600)"] {
+    background: linear-gradient(135deg, var(--orange-primary), var(--orange-hover)) !important;
+    box-shadow: 0 2px 8px rgba(255, 90, 60, 0.3) !important;
+}

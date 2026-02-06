@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Code Generator - SarprasONE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .result.success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .result.error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        .code-display {
+            font-family: 'Courier New', monospace;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin: 15px 0;
+            letter-spacing: 2px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .info-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-item label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .info-item .value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .code-list {
+            max-height: 300px;
+            overflow-y: auto;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .code-item {
+            padding: 10px;
+            background: white;
+            margin-bottom: 8px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🔧 Test Code Generator</h1>
+
+        <!-- Generate Kode Otomatis -->
+        <div class="card">
+            <h2>1. Generate Kode Otomatis</h2>
+            <div class="form-group">
+                <label for="category_auto">Pilih Kategori:</label>
+                <select id="category_auto">
+                    <option value="">-- Pilih Kategori --</option>
+                    <option value="1">Elektronik</option>
+                    <option value="2">Furniture</option>
+                    <option value="3">Olahraga</option>
+                    <option value="4">Laboratorium</option>
+                    <option value="5">Komputer</option>
+                </select>
+            </div>
+            <button onclick="generateCode()">Generate Kode</button>
+            <div id="result_auto" class="result"></div>
+        </div>
+
+        <!-- Validasi Kode Manual -->
+        <div class="card">
+            <h2>2. Validasi Kode Manual</h2>
+            <div class="form-group">
+                <label for="code_manual">Masukkan Kode (Format: XXX-YYYY-NNNN):</label>
+                <input type="text" id="code_manual" placeholder="Contoh: ELK-2026-0001">
+            </div>
+            <button onclick="validateCode()">Validasi Kode</button>
+            <div id="result_validate" class="result"></div>
+        </div>
+
+        <!-- Parse Kode -->
+        <div class="card">
+            <h2>3. Parse Informasi Kode</h2>
+            <div class="form-group">
+                <label for="code_parse">Masukkan Kode:</label>
+                <input type="text" id="code_parse" placeholder="Contoh: ELK-2026-0001">
+            </div>
+            <button onclick="parseCode()">Parse Kode</button>
+            <div id="result_parse" class="result"></div>
+        </div>
+
+        <!-- Generate Bulk -->
+        <div class="card">
+            <h2>4. Generate Multiple Codes</h2>
+            <div class="form-group">
+                <label for="category_bulk">Pilih Kategori:</label>
+                <select id="category_bulk">
+                    <option value="">-- Pilih Kategori --</option>
+                    <option value="1">Elektronik</option>
+                    <option value="2">Furniture</option>
+                    <option value="3">Olahraga</option>
+                    <option value="4">Laboratorium</option>
+                    <option value="5">Komputer</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="count_bulk">Jumlah Kode (1-100):</label>
+                <input type="number" id="count_bulk" min="1" max="100" value="5">
+            </div>
+            <button onclick="generateBulk()">Generate Bulk</button>
+            <div id="result_bulk" class="result"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'api/code_generator.php';
+
+        async function generateCode() {
+            const categoryId = document.getElementById('category_auto').value;
+            const resultDiv = document.getElementById('result_auto');
+
+            if (!categoryId) {
+                showResult(resultDiv, 'error', 'Silakan pilih kategori terlebih dahulu');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}?action=generate&category_id=${categoryId}`);
+                const data = await response.json();
+
+                if (data.success) {
+                    resultDiv.innerHTML = `
+                        <strong>✅ Berhasil!</strong>
+                        <div class="code-display">${data.code}</div>
+                        <p>${data.message}</p>
+                    `;
+                    showResult(resultDiv, 'success');
+                } else {
+                    showResult(resultDiv, 'error', data.message);
+                }
+            } catch (error) {
+                showResult(resultDiv, 'error', 'Terjadi kesalahan: ' + error.message);
+            }
+        }
+
+        async function validateCode() {
+            const code = document.getElementById('code_manual').value.trim();
+            const resultDiv = document.getElementById('result_validate');
+
+            if (!code) {
+                showResult(resultDiv, 'error', 'Silakan masukkan kode terlebih dahulu');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}?action=validate&code=${encodeURIComponent(code)}`);
+                const data = await response.json();
+
+                if (data.success) {
+                    resultDiv.innerHTML = `
+                        <strong>✅ Kode Valid!</strong>
+                        <div class="code-display">${code}</div>
+                        <p>${data.message}</p>
+                    `;
+                    showResult(resultDiv, 'success');
+                } else {
+                    showResult(resultDiv, 'error', data.message);
+                }
+            } catch (error) {
+                showResult(resultDiv, 'error', 'Terjadi kesalahan: ' + error.message);
+            }
+        }
+
+        async function parseCode() {
+            const code = document.getElementById('code_parse').value.trim();
+            const resultDiv = document.getElementById('result_parse');
+
+            if (!code) {
+                showResult(resultDiv, 'error', 'Silakan masukkan kode terlebih dahulu');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}?action=parse&code=${encodeURIComponent(code)}`);
+                const data = await response.json();
+
+                if (data.success) {
+                    resultDiv.innerHTML = `
+                        <strong>✅ Informasi Kode:</strong>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label>Prefix Kategori</label>
+                                <div class="value">${data.data.prefix}</div>
+                            </div>
+                            <div class="info-item">
+                                <label>Tahun</label>
+                                <div class="value">${data.data.year}</div>
+                            </div>
+                            <div class="info-item">
+                                <label>Nomor Urut</label>
+                                <div class="value">${data.data.sequence}</div>
+                            </div>
+                            <div class="info-item">
+                                <label>Kode Lengkap</label>
+                                <div class="value">${data.data.full_code}</div>
+                            </div>
+                        </div>
+                    `;
+                    showResult(resultDiv, 'success');
+                } else {
+                    showResult(resultDiv, 'error', data.message);
+                }
+            } catch (error) {
+                showResult(resultDiv, 'error', 'Terjadi kesalahan: ' + error.message);
+            }
+        }
+
+        async function generateBulk() {
+            const categoryId = document.getElementById('category_bulk').value;
+            const count = document.getElementById('count_bulk').value;
+            const resultDiv = document.getElementById('result_bulk');
+
+            if (!categoryId) {
+                showResult(resultDiv, 'error', 'Silakan pilih kategori terlebih dahulu');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}?action=bulk&category_id=${categoryId}&count=${count}`);
+                const data = await response.json();
+
+                if (data.success) {
+                    const codesList = data.codes.map(code =>
+                        `<div class="code-item">${code}</div>`
+                    ).join('');
+
+                    resultDiv.innerHTML = `
+                        <strong>✅ Berhasil Generate ${data.codes.length} Kode!</strong>
+                        <div class="code-list">${codesList}</div>
+                    `;
+                    showResult(resultDiv, 'success');
+                } else {
+                    showResult(resultDiv, 'error', data.message);
+                }
+            } catch (error) {
+                showResult(resultDiv, 'error', 'Terjadi kesalahan: ' + error.message);
+            }
+        }
+
+        function showResult(element, type, message = '') {
+            element.className = `result ${type}`;
+            if (message) {
+                element.innerHTML = `<strong>${type === 'success' ? '✅' : '❌'}</strong> ${message}`;
+            }
+            element.style.display = 'block';
+        }
+    </script>
+</body>
+
+</html>

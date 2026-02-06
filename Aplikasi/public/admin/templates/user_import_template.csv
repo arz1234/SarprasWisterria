@@ -1,0 +1,3 @@
+username,nip,nis,password,full_name,email,role,is_active
+john_doe,123456,,password123,John Doe,john@email.com,teacher,1
+jane_smith,,789012,student123,Jane Smith,jane@email.com,user,1

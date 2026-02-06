@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Test API Generator</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Test API Generator</h2>
+    <p>Klik tombol di bawah untuk mengetes API:</p>
+    <button onclick="testApi()">Test Generate Kode</button>
+    <div id="result" style="margin-top: 20px; padding: 10px; background: #f0f0f0; border: 1px solid #ccc;"></div>
+
+    <script>
+        async function testApi() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Loading...';
+
+            try {
+                // Test dengan kategori ID 1 (biasanya Furniture)
+                const response = await fetch('api/item_code_generator_simple.php?action=generate&category_id=1');
+                const text = await response.text();
+
+                try {
+                    const json = JSON.parse(text);
+                    resultDiv.innerHTML = '<strong>Success!</strong><br><pre>' + JSON.stringify(json, null, 2) + '</pre>';
+                } catch (e) {
+                    resultDiv.innerHTML = '<strong>Error Parse JSON!</strong><br>Raw output:<br><pre>' + text + '</pre>';
+                }
+            } catch (err) {
+                resultDiv.innerHTML = '<strong>Network Error:</strong> ' + err;
+            }
+        }
+    </script>
+</body>
+
+</html>

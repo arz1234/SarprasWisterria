@@ -1,0 +1,151 @@
+/* ========================================
+   Real Estate Override - Remove ALL Purple
+   Force Orange Color Scheme Only
+   ======================================== */
+
+/* Override ALL purple/indigo colors to orange */
+:root {
+    /* Replace purple with orange */
+    --primary-50: #fff7ed;
+    --primary-100: #ffedd5;
+    --primary-200: #fed7aa;
+    --primary-300: #fdba74;
+    --primary-400: #fb923c;
+    --primary-500: #FF5A3C !important;
+    --primary-600: #FF5A3C !important;
+    --primary-700: #E54A2C !important;
+    --primary-800: #D43A1C !important;
+    --primary-900: #C32A0C !important;
+
+    /* Keep other colors */
+    --success: #10b981;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --info: #3b82f6;
+
+    /* Override gradients */
+    --bg-gradient: linear-gradient(135deg, #FF5A3C 0%, #E54A2C 100%) !important;
+    --bg-gradient-alt: linear-gradient(135deg, #FF5A3C 0%, #fb923c 100%) !important;
+}
+
+/* Force light mode - disable dark mode */
+[data-theme="dark"] {
+    --bg-primary: #ffffff !important;
+    --bg-secondary: #f9fafb !important;
+    --bg-tertiary: #f3f4f6 !important;
+    --primary-500: #FF5A3C !important;
+    --primary-600: #FF5A3C !important;
+    --primary-700: #E54A2C !important;
+}
+
+[data-theme="dark"] body {
+    background: #ffffff !important;
+    color: #1f2937 !important;
+}
+
+[data-theme="dark"] .card {
+    background: white !important;
+    color: #1f2937 !important;
+}
+
+/* Override all purple button colors */
+.btn-primary {
+    background: linear-gradient(135deg, #FF5A3C, #E54A2C) !important;
+    box-shadow: 0 4px 15px rgba(255, 90, 60, 0.3) !important;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #E54A2C, #D43A1C) !important;
+    box-shadow: 0 6px 20px rgba(255, 90, 60, 0.4) !important;
+}
+
+/* Override table headers */
+table thead {
+    background: linear-gradient(135deg, #FF5A3C, #E54A2C) !important;
+}
+
+/* Override badges */
+.badge-primary {
+    background: linear-gradient(135deg, #FF5A3C, #E54A2C) !important;
+    box-shadow: 0 2px 8px rgba(255, 90, 60, 0.3) !important;
+}
+
+/* Override navbar brand */
+.navbar-brand {
+    background: linear-gradient(135deg, #FF5A3C, #E54A2C) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+/* Override links */
+a {
+    color: #FF5A3C !important;
+}
+
+a:hover {
+    color: #E54A2C !important;
+}
+
+/* Override form focus */
+.form-control:focus {
+    border-color: #FF5A3C !important;
+    box-shadow: 0 0 0 4px rgba(255, 90, 60, 0.1), 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Override table hover */
+table tbody tr:hover {
+    background: linear-gradient(90deg, rgba(255, 90, 60, 0.05), rgba(255, 90, 60, 0.02)) !important;
+}
+
+/* Override sidebar active */
+.sidebar .active,
+.sidebar a.active,
+.sidebar .nav-link.active {
+    background: rgba(255, 90, 60, 0.1) !important;
+    border-left: 3px solid #FF5A3C !important;
+}
+
+.sidebar a:hover,
+.sidebar .nav-link:hover {
+    background: rgba(255, 90, 60, 0.05) !important;
+    border-left: 3px solid #FF5A3C !important;
+}
+
+/* Override dark mode sidebar */
+[data-theme="dark"] .sidebar a:hover,
+[data-theme="dark"] .sidebar .nav-link:hover {
+    background: rgba(255, 90, 60, 0.1) !important;
+    border-left: 3px solid #FF5A3C !important;
+}
+
+[data-theme="dark"] .sidebar .active,
+[data-theme="dark"] .sidebar a.active {
+    background: rgba(255, 90, 60, 0.15) !important;
+    border-left: 3px solid #FF5A3C !important;
+}
+
+/* Remove all purple shadows */
+.btn-primary,
+.badge-primary {
+    box-shadow: 0 4px 15px rgba(255, 90, 60, 0.3) !important;
+}
+
+/* Override stat cards */
+.stat-card {
+    border-left: 4px solid #FF5A3C !important;
+}
+
+/* Hide theme toggle completely */
+.theme-toggle {
+    display: none !important;
+}
+
+/* Force white background everywhere */
+body {
+    background: #ffffff !important;
+}
+
+.main-content {
+    background: #ffffff !important;
+}

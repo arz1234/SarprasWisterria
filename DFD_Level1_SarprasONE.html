@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DFD Level 1 - SarprasONE (Mermaid)</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            text-align: center;
+            color: #4a5568;
+            margin-bottom: 30px;
+            font-size: 1.3em;
+            font-weight: 500;
+        }
+
+        .diagram-container {
+            background: #f7fafc;
+            border-radius: 15px;
+            padding: 30px;
+            overflow-x: auto;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+        }
+
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 600px;
+        }
+
+        .info-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-card.entity {
+            border-color: #4299e1;
+        }
+
+        .info-card.process {
+            border-color: #48bb78;
+        }
+
+        .info-card.datastore {
+            border-color: #ecc94b;
+        }
+
+        .info-card h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-card li {
+            padding: 8px 0;
+            color: #4a5568;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.95em;
+        }
+
+        .info-card li:last-child {
+            border-bottom: none;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            padding: 20px;
+            background: #edf2f7;
+            border-radius: 12px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .legend-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+
+        .legend-icon.entity {
+            background: #4299e1;
+        }
+
+        .legend-icon.process {
+            background: #48bb78;
+        }
+
+        .legend-icon.datastore {
+            background: #ecc94b;
+        }
+
+        .legend-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .note {
+            background: #fff5f5;
+            border-left: 4px solid #fc8181;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .note p {
+            color: #742a2a;
+            margin: 5px 0;
+            font-size: 0.95em;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+            }
+
+            .controls,
+            .info-section,
+            .note {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>📊 Data Flow Diagram (DFD) Level 1</h1>
+        <h2>SarprasONE - School Infrastructure Management System</h2>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-icon entity"></div>
+                <span class="legend-text">Entitas Eksternal</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-icon process"></div>
+                <span class="legend-text">Proses</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-icon datastore"></div>
+                <span class="legend-text">Data Store</span>
+            </div>
+        </div>
+
+        <div class="diagram-container">
+            <div class="mermaid">
+                graph TB
+                %% External Entities
+                User["👤 User/Peminjam<br />(External Entity)"]
+                Admin["👨‍💼 Admin/Operator<br />(External Entity)"]
+                Teknisi["🔧 Teknisi/Petugas Maintenance<br />(External Entity)"]
+
+                %% Processes
+                P1["1.0<br />Manajemen<br />Pengguna"]
+                P2["2.0<br />Manajemen<br />Peralatan"]
+                P3["3.0<br />Peminjaman<br />Peralatan"]
+                P4["4.0<br />Pengembalian<br />Peralatan"]
+                P5["5.0<br />Inspeksi<br />Pra-Peminjaman"]
+                P6["6.0<br />Pemeliharaan<br />Preventif"]
+                P7["7.0<br />Manajemen<br />Pengaduan"]
+                P8["8.0<br />Analitik &<br />Pelaporan"]
+                P9["9.0<br />Audit Trail"]
+
+                %% Data Stores
+                D1[("D1: Users")]
+                D2[("D2: Equipment")]
+                D3[("D3: Categories")]
+                D4[("D4: Borrowings")]
+                D5[("D5: Returns")]
+                D6[("D6: Pre-Borrow<br />Inspections")]
+                D7[("D7: Maintenance<br />Schedules")]
+                D8[("D8: Maintenance<br />History")]
+                D9[("D9: Complaints")]
+                D10[("D10: Activity Logs")]
+
+                %% Flows from User/Peminjam
+                User -->|Data Registrasi| P1
+                User -->|Permohonan Pinjam| P3
+                User -->|Pengembalian| P4
+                User -->|Laporan Pengaduan| P7
+
+                %% Flows from Admin/Operator
+                Admin -->|Data Peralatan| P2
+                Admin -->|Persetujuan| P3
+                P8 -->|Laporan Analitik| Admin
+
+                %% Flows from Teknisi
+                Teknisi -->|Laporan Maintenance| P6
+
+                %% Process 1.0 - Manajemen Pengguna
+                P1 -->|Simpan Data User| D1
+
+                %% Process 2.0 - Manajemen Peralatan
+                P2 -->|Simpan Peralatan| D2
+                P2 <-->|Kategori| D3
+
+                    %% Process 3.0 - Peminjaman Peralatan
+                    D2 -->|Info Peralatan| P3
+                    P3 -->|Data Peminjaman| D4
+
+                    %% Process 4.0 - Pengembalian Peralatan
+                    P4 -->|Data Pengembalian| D5
+                    P4 -->|Update Kondisi| D2
+
+                    %% Process 5.0 - Inspeksi Pra-Peminjaman
+                    D4 -->|Data Pinjam| P5
+                    P5 -->|Hasil Inspeksi| D6
+
+                    %% Process 6.0 - Pemeliharaan Preventif
+                    D2 -->|Info Peralatan| P6
+                    P6 -->|Jadwal| D7
+                    P6 -->|Riwayat| D8
+
+                    %% Process 7.0 - Manajemen Pengaduan
+                    P7 -->|Data Pengaduan| D9
+
+                    %% Process 8.0 - Analitik & Pelaporan
+                    D4 -->|Data Analisis| P8
+                    D5 -->|Data Analisis| P8
+                    D8 -->|Data Analisis| P8
+
+                    %% Process 9.0 - Audit Trail
+                    P1 -.->|Aktivitas| P9
+                    P2 -.->|Aktivitas| P9
+                    P3 -.->|Aktivitas| P9
+                    P4 -.->|Aktivitas| P9
+                    P5 -.->|Aktivitas| P9
+                    P6 -.->|Aktivitas| P9
+                    P7 -.->|Aktivitas| P9
+                    P8 -.->|Aktivitas| P9
+                    P9 -->|Log Aktivitas| D10
+
+                    %% Styling
+                    classDef entityStyle fill:#4299e1,stroke:#2b6cb0,stroke-width:3px,color:#fff
+                    classDef processStyle fill:#48bb78,stroke:#2f855a,stroke-width:2px,color:#fff
+                    classDef datastoreStyle fill:#ecc94b,stroke:#d69e2e,stroke-width:2px,color:#2d3748
+
+                    class User,Admin,Teknisi entityStyle
+                    class P1,P2,P3,P4,P5,P6,P7,P8,P9 processStyle
+                    class D1,D2,D3,D4,D5,D6,D7,D8,D9,D10 datastoreStyle
+            </div>
+        </div>
+
+        <div class="info-section">
+            <div class="info-card entity">
+                <h3>🔷 Entitas Eksternal</h3>
+                <ul>
+                    <li><strong>User/Peminjam</strong> - Pengguna yang meminjam peralatan</li>
+                    <li><strong>Admin/Operator</strong> - Mengelola sistem dan approval</li>
+                    <li><strong>Teknisi</strong> - Petugas maintenance peralatan</li>
+                </ul>
+            </div>
+
+            <div class="info-card process">
+                <h3>🟢 Proses Utama (9 Proses)</h3>
+                <ul>
+                    <li>1.0 - Manajemen Pengguna</li>
+                    <li>2.0 - Manajemen Peralatan</li>
+                    <li>3.0 - Peminjaman Peralatan</li>
+                    <li>4.0 - Pengembalian Peralatan</li>
+                    <li>5.0 - Inspeksi Pra-Peminjaman</li>
+                    <li>6.0 - Pemeliharaan Preventif</li>
+                    <li>7.0 - Manajemen Pengaduan</li>
+                    <li>8.0 - Analitik & Pelaporan</li>
+                    <li>9.0 - Audit Trail</li>
+                </ul>
+            </div>
+
+            <div class="info-card datastore">
+                <h3>🟡 Data Store (10 Database)</h3>
+                <ul>
+                    <li>D1: Users - D2: Equipment</li>
+                    <li>D3: Categories - D4: Borrowings</li>
+                    <li>D5: Returns - D6: Pre-Borrow Inspections</li>
+                    <li>D7: Maintenance Schedules</li>
+                    <li>D8: Maintenance History</li>
+                    <li>D9: Complaints - D10: Activity Logs</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="note">
+            <p><strong>📌 Catatan:</strong></p>
+            <p>• Garis <strong>solid (→)</strong> = Aliran data utama</p>
+            <p>• Garis <strong>putus-putus (-.→)</strong> = Aliran data audit/logging</p>
+            <p>• Diagram mencakup fitur TIER 1 & TIER 2 SarprasONE</p>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-primary" onclick="window.print()">🖨️ Print / Screenshot</button>
+            <button class="btn btn-secondary" onclick="zoomIn()">🔍 Zoom In</button>
+            <button class="btn btn-secondary" onclick="zoomOut()">🔍 Zoom Out</button>
+            <button class="btn btn-secondary" onclick="resetZoom()">↺ Reset</button>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Mermaid
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+
+        // Zoom functionality
+        let currentZoom = 1;
+        const diagramContainer = document.querySelector('.diagram-container');
+
+        function zoomIn() {
+            currentZoom += 0.1;
+            applyZoom();
+        }
+
+        function zoomOut() {
+            if (currentZoom > 0.5) {
+                currentZoom -= 0.1;
+                applyZoom();
+            }
+        }
+
+        function resetZoom() {
+            currentZoom = 1;
+            applyZoom();
+        }
+
+        function applyZoom() {
+            const svg = diagramContainer.querySelector('svg');
+            if (svg) {
+                svg.style.transform = `scale(${currentZoom})`;
+                svg.style.transformOrigin = 'top center';
+            }
+        }
+
+        // Auto-adjust on load
+        window.addEventListener('load', function () {
+            setTimeout(() => {
+                const svg = diagramContainer.querySelector('svg');
+                if (svg) {
+                    svg.style.maxWidth = '100%';
+                    svg.style.height = 'auto';
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DFD Level 1 - SarprasONE</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #FF5A3C;
+        }
+
+        .header h1 {
+            color: #2c5282;
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .mermaid-container {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 30px;
+            overflow-x: auto;
+        }
+
+        /* Override Mermaid default styles */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Custom styling for better appearance */
+        svg {
+            max-width: 100%;
+            height: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Data Flow Diagram Level 1</h1>
+            <p>Sistem Manajemen Sarana dan Prasarana Sekolah (SarprasONE)</p>
+        </div>
+
+        <div class="mermaid-container">
+            <div class="mermaid">
+                graph TB
+                %% External Entities
+                User["👤 User<br />(Peminjam)"]
+                Admin["👨‍💼 Admin"]
+                Operator["👨‍🔧 Operator"]
+
+                %% Main Processes
+                P1["⚙️ 1.0<br />Manajemen Pengguna"]
+                P2["⚙️ 2.0<br />Manajemen Peralatan"]
+                P3["⚙️ 3.0<br />Proses Peminjaman"]
+                P4["⚙️ 4.0<br />Proses Pengembalian"]
+                P5["⚙️ 5.0<br />Manajemen Pengaduan"]
+                P6["⚙️ 6.0<br />Inspeksi Pre-Borrow"]
+                P7["⚙️ 7.0<br />Maintenance Preventif"]
+                P8["⚙️ 8.0<br />Analitik & Pelaporan"]
+                P9["⚙️ 9.0<br />Audit Trail"]
+
+                %% Data Stores
+                DS1[("📊 D1: users")]
+                DS2[("📊 D2: equipment")]
+                DS3[("📊 D3: categories")]
+                DS4[("📊 D4: borrowings")]
+                DS5[("📊 D5: returns")]
+                DS6[("📊 D6: complaints")]
+                DS7[("📊 D7: condition_history")]
+                DS8[("📊 D8: pre_inspections")]
+                DS9[("📊 D9: maintenance")]
+                DS10[("📊 D10: activity_logs")]
+
+                %% User Flows
+                User -->|"Data Registrasi"| P1
+                User -->|"Pengajuan Peminjaman"| P3
+                User -->|"Pengembalian"| P4
+                User -->|"Pengaduan"| P5
+
+                %% Admin Flows
+                Admin -->|"Kelola User"| P1
+                Admin -->|"Kelola Peralatan"| P2
+                Admin -->|"Approval"| P3
+                Admin -->|"Update Status"| P5
+                Admin -->|"Request Laporan"| P8
+                Admin -->|"Request Audit"| P9
+
+                %% Operator Flows
+                Operator -->|"Update Kondisi"| P2
+                Operator -->|"Inspeksi Kondisi"| P4
+                Operator -->|"Hasil Inspeksi"| P6
+                Operator -->|"Pelaksanaan Maintenance"| P7
+                Operator -->|"Follow-up"| P5
+
+                %% Process to Data Store
+                P1 -.->|"R/W"| DS1
+                P2 -.->|"R/W"| DS2
+                P2 -.->|"R/W"| DS3
+                P3 -.->|"R/W"| DS4
+                P3 -.->|"R"| DS2
+                P4 -.->|"W"| DS5
+                P4 -.->|"R/W"| DS4
+                P4 -.->|"W"| DS7
+                P5 -.->|"R/W"| DS6
+                P6 -.->|"W"| DS8
+                P6 -.->|"R"| DS4
+                P7 -.->|"R/W"| DS9
+                P7 -.->|"R/W"| DS2
+                P8 -.->|"R"| DS2
+                P8 -.->|"R"| DS4
+                P8 -.->|"R"| DS5
+                P8 -.->|"R"| DS6
+                P9 -.->|"R/W"| DS10
+
+                %% Process to Process
+                P3 -->|"Trigger Inspeksi"| P6
+                P4 -->|"Data Pengembalian"| P8
+                P1 -->|"Log"| P9
+                P2 -->|"Log"| P9
+                P3 -->|"Log"| P9
+                P4 -->|"Log"| P9
+                P5 -->|"Log"| P9
+
+                %% Styling
+                classDef entityStyle fill:#2c5282,stroke:#1e3a5f,stroke-width:3px,color:#fff
+                classDef processStyle fill:#FF5A3C,stroke:#e04e2f,stroke-width:3px,color:#fff
+                classDef datastoreStyle fill:#4a5568,stroke:#2d3748,stroke-width:2px,color:#fff
+
+                class User,Admin,Operator entityStyle
+                class P1,P2,P3,P4,P5,P6,P7,P8,P9 processStyle
+                class DS1,DS2,DS3,DS4,DS5,DS6,DS7,DS8,DS9,DS10 datastoreStyle
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+            <h3 style="color: #2c5282; margin-bottom: 15px;">📋 Keterangan:</h3>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px;">
+                <div>
+                    <strong style="color: #2c5282;">👤 Entitas Eksternal</strong><br />
+                    <span style="color: #666; font-size: 0.9rem;">User, Admin, Operator</span>
+                </div>
+                <div>
+                    <strong style="color: #FF5A3C;">⚙️ Proses</strong><br />
+                    <span style="color: #666; font-size: 0.9rem;">9 proses utama sistem</span>
+                </div>
+                <div>
+                    <strong style="color: #4a5568;">📊 Data Store</strong><br />
+                    <span style="color: #666; font-size: 0.9rem;">10 tabel database</span>
+                </div>
+            </div>
+            <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #ddd;">
+                <strong>Jenis Garis:</strong><br />
+                <span style="color: #666;">━━━ Solid: Aliran data langsung</span><br />
+                <span style="color: #666;">- - - Dashed: Read/Write ke database</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+</body>
+
+</html>

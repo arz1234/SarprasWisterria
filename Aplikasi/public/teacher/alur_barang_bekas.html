@@ -1,0 +1,43 @@
+<div class="mermaid">
+    flowchart TD
+    %% 1. Identifikasi
+    subgraph S1 [1. Identifikasi Barang]
+    A[Guru Menggunakan Barang] --> B{Kondisi Layak?}
+    B -- Tidak --> C[Lapor Kerusakan ke Sarpras]
+    C --> D[Input Laporan Pengaduan]
+    end
+
+    %% 2. Pencatatan
+    subgraph S2 [2. Pencatatan Inventaris]
+    D --> E[Admin Mencatat Status Barang]
+    E --> F[Update Status: Rusak Ringan/Berat]
+    F --> G[Riwayat Pengguna Terakhir Updated]
+    end
+
+    %% 3. Penilaian
+    subgraph S3 [3. Penilaian Kelayakan]
+    F --> H{Perlu Perbaikan?}
+    H -- Ya, Bisa Diperbaiki --> I[Masuk Maintenance]
+    H -- Tidak Layak --> J[Masuk Daftar Penghapusan/Afkir]
+    I --> K[Perbaikan Selesai] --> L[Status: Baik] --> A
+    end
+
+    %% 4. Penghapusan & Penggantian
+    subgraph S4 [4. Penghapusan & Penggantian]
+    J --> M[Berita Acara Penghapusan]
+    M --> N[Pengajuan Barang Pengganti]
+    N --> O[Pengadaan Baru]
+    end
+
+    %% 5. Pemanfaatan Barang Bekas
+    subgraph S5 [5. Pemanfaatan Limbah/Bekas]
+    J --> P{Tindakan Lanjut}
+    P --> Q[Kanibalisme Sparepart]
+    P --> R[Daur Ulang / Praktek Siswa]
+    P --> S[Lelang / Hibah]
+    end
+
+    %% Link Dashboard Guru
+    Q --> T[Tersedia di Menu 'Barang Bekas' Guru]
+    R --> T
+</div>
